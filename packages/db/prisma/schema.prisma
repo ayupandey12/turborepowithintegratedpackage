@@ -6,7 +6,7 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -15,6 +15,25 @@ datasource db {
 model user{
   id String @id @default(uuid())
   name String
-  username String @unique
+  email String @unique
   password String
+  image String?
+  room room[]
+  messages messages[]
+}
+model room{
+id Int @id @default(autoincrement())
+name String @unique
+adminId String
+createdAt DateTime @default(now())
+admin user @relation(fields: [adminId],references: [id])
+messages messages[]
+}
+model messages{
+id Int @id @default(autoincrement())
+userId String
+message String
+roomId Int
+room room @relation(fields: [roomId],references: [id])
+user user @relation(fields: [userId],references: [id])
 }

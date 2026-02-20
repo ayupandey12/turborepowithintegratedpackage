@@ -1,13 +1,15 @@
 import {z} from "zod"
 export const Signinschema=z.object({
-    username: z.string(),
+    email: z.email(),
     password: z.string()
 })
 export const Signupschema=z.object({
-    username: z.string(),
-    password: z.string(),
-    name:     z.string()
+    email: z.email(),
+    password: z.string().min(5,{message:"password length should be greated than 4"}),
+    name:     z.string(),
+    image: z.string().optional()
 })
 export const Roomschema=z.object({
-   room:z.string()
+   name:z.string().min(5,{message:"room name length should be greated than 4"}).max(15,{message:"room name length should be less than 16"}),
+   createdAt:z.date().optional()
 })
